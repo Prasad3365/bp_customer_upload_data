@@ -1,0 +1,52 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified">
+
+    <Dialog
+        id="bpCustomerDataDialog"
+        title="{i18n>dialogTitle}"
+        contentWidth="500px"
+        contentHeight="250px"
+        draggable="true"
+        resizable="true">
+
+        <content>
+            <VBox id="_IDGenVBox2" class="sapUiMediumMargin" width="100%">
+
+                <Label id="_IDGenLabel"
+                    text="{i18n>labelText}"
+                    required="true"
+                />
+
+                <unified:FileUploader
+                    id="bpCustomerFileUploader"
+                    name="myFile"
+                    fileType="xlsx,xls"
+                    placeholder="{i18n>placeholder1}"
+                    multiple="false"
+                    width="100%"
+                />
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button id="_IDGenButton2"
+                text="{i18n>btnText2}"
+                type="Transparent"
+                press=".onDialogUpload"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button id="_IDGenButton3"
+                text="{i18n>btnText5}"
+                type="Transparent"
+                press=".onDialogCancel"
+            />
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

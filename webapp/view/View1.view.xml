@@ -1,0 +1,204 @@
+<mvc:View
+    controllerName="com.bpcustomeruploaddata.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+>
+    <Page
+        id="_IDGenPage1"
+        title="{i18n>title}"
+    >
+        <content>
+            <VBox
+                id="_IDGenVBox"
+                class="sapUiSmallMargin"
+                width="100%"
+            >
+                <Title
+                    id="_IDGenTitle"
+                    text="{i18n>titleText}"
+                    level="H2"
+                    class="sapUiSmallMarginBottom"
+                />
+
+                <!-- Upload and Download Buttons -->
+                <HBox
+                    id="_IDGenHBox"
+                    alignItems="Center"
+                    justifyContent="Start"
+                    class="sapUiSmallMarginBottom"
+                >
+                    <Button
+                        id="_IDGenButton"
+                        text="{i18n>btnText1}"
+                        icon="sap-icon://download"
+                        press="onDownloadTemplate"
+                        class="sapUiSmallMarginEnd"
+                    />
+                    <Button
+                        id="_IDGenButtonn"
+                        text="{i18n>btnText2}"
+                        icon="sap-icon://upload"
+                        iconFirst="true"
+                        press="onUploadTemplate"
+                        class="sapUiSmallMarginEnd"
+                    />
+                </HBox>
+
+                <!-- Customer Upload Results -->
+
+                <Table
+                    id="customerTable"
+                    items="{customerModel>/customers}"
+                    growing="true"
+                    growingThreshold="20"
+                    inset="false"
+                    width="100%"
+                >
+                    <headerToolbar>
+                        <Toolbar id="_IDGenToolbar">
+                            <Title
+                                id="_IDGenTitle1"
+                                text="{i18n>titleText1}"
+                                level="H3"
+                            />
+                            <ToolbarSeparator id="_IDGenToolbarSeparator" />
+                            <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+                            <SearchField
+                                id="customerSearchField"
+                                width="300px"
+                                placeholder="{i18n>placeholder}"
+                                liveChange="onSearchCustomer"
+                            />
+                            <Button
+                                id="_IDGenButton1"
+                                text="{i18n>btnText3}"
+                                icon="sap-icon://excel-attachment"
+                                class="sapUiSmallMarginEnd"
+                                press="onExportExcel"
+                            />
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column id="_IDGenColumn">
+                            <Text
+                                id="_IDGenText"
+                                text="{i18n>colTxt}"
+                            />
+                        </Column>
+
+                        <Column id="_IDGenColumn1">
+                            <Text
+                                id="_IDGenText1"
+                                text="{i18n>colTxt1}"
+                            />
+                        </Column>
+
+                        <Column id="_IDGenColumn2">
+                            <Text
+                                id="_IDGenText2"
+                                text="{i18n>colTxt2}"
+                            />
+                        </Column>
+
+                        <Column id="_IDGenColumn3">
+                            <Text
+                                id="_IDGenText3"
+                                text="{i18n>colTxt3}"
+                            />
+                        </Column>
+
+                        <Column id="_IDGenColumn4">
+                            <Text
+                                id="_IDGenText4"
+                                text="{i18n>colTxt4}"
+                            />
+                        </Column>
+
+                        <Column id="_IDGenColumn5">
+                            <Text
+                                id="_IDGenText5"
+                                text="{i18n>colTxt5}"
+                            />
+                        </Column>
+
+                        <Column id="_IDGenColumn6">
+                            <Text
+                                id="_IDGenText6"
+                                text="{i18n>colTxt6}"
+                            />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            id="_IDGenColumnListItem"
+                            highlight="{customerModel>StatusColor}"
+                        >
+                            <cells>
+                                <Text
+                                    id="_IDGenText7"
+                                    text="{customerModel>Customer}"
+                                />
+
+                                <Text
+                                    id="_IDGenText8"
+                                    text="{customerModel>RatingProcedure}"
+                                />
+
+                                <Text
+                                    id="_IDGenText9"
+                                    text="{customerModel>RatingScale}"
+                                />
+
+                                <Text
+                                    id="_IDGenText10"
+                                    text="{customerModel>Trend}"
+                                />
+
+                                <Text
+                                    id="_IDGenText11"
+                                    text="{customerModel>ValidFrom}"
+                                />
+
+                                <Text
+                                    id="_IDGenText12"
+                                    text="{customerModel>CreditStanding}"
+                                />
+
+                                <ObjectStatus
+                                    id="_IDGenObjectStatus1"
+                                    text="{customerModel>Status}"
+                                    state="{customerModel>StatusState}"
+                                />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+
+        <!-- Footer -->
+        <footer>
+            <Toolbar id="_IDGenToolbarFooter">
+                <ToolbarSpacer id="_IDGenToolbarSpacer2" />
+
+                <Button
+                    id="btnSave"
+                    text="{i18n>btnText4}"
+                    press="onSave"
+                />
+
+                <Button
+                    id="btnCancel"
+                    text="{i18n>btnText5}"
+                    type="Transparent"
+                    press="onCancel"
+                    class="sapUiSmallMarginBegin"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>
